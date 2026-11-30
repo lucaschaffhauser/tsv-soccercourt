@@ -714,6 +714,84 @@
     }
 
 
+
+
+    /* Editorialer Seitenaufbau statt Karten-Dashboard */
+    body{background:#0d1410}
+    .page{max-width:1220px;margin:auto;padding:20px 28px 60px;gap:0;display:block}
+    .hero{border:0;border-bottom:1px solid rgba(255,255,255,.19);border-radius:0;background:transparent;box-shadow:none;padding:42px 0 31px;margin:0}
+    .hero::before{display:none}
+    .hero h1{font-size:clamp(38px,5vw,68px);letter-spacing:-.06em;line-height:1}
+    .hero p{margin-top:16px;max-width:660px}
+    .layout{display:block}
+    .card,.selection,.court-shell,.quick-card,.metric,.hero-panel,.zone,.drawer,.drawer-close,.btn,.amount-btn,.choice-section,.field input,.field input[type="email"],.progress-bar,.legend span,.status,.tooltip{border-radius:0!important;box-shadow:none!important}
+    .card{border:0;background:transparent;box-shadow:none}
+    .court-card{padding:32px 0 0}
+    .card-head{margin-bottom:20px}
+    .court-shell{padding:24px 22px 18px;border:1px solid rgba(255,255,255,.12);background:#14221a}
+    .court-topline{letter-spacing:.02em}
+    .court{border-radius:0!important;border:2px solid rgba(255,255,255,.95);aspect-ratio:16/10;min-width:0}
+    .court-bottom{padding:21px 0 35px}
+    .legend{gap:16px}
+    .legend span{background:none;border:0;padding:0}
+    .metric{background:none;border:0;border-right:1px solid var(--line);padding-left:0!important}
+    .metric:last-child{border-right:0}
+    .side-card{border-top:1px solid rgba(255,255,255,.18);padding:32px 0 0;position:static;display:grid;grid-template-columns:1fr 1.1fr;gap:28px 46px;align-items:start}
+    .side-section + .side-section{margin:0}
+    .side-section:last-child{grid-column:1/-1}
+    .selection{border:0;border-left:1px solid var(--line-strong);padding:0 0 0 28px;background:transparent}
+    .selection .status{border:0;padding:0;margin-bottom:16px}
+    .quick{grid-template-columns:repeat(4,1fr)}
+    .quick-card{background:none;border:0;border-top:1px solid var(--line);padding:15px 0}
+    .drawer{border-radius:0;background:#111b17}
+    .drawer .drawer-head{border-bottom:1px solid var(--line-strong)}
+    .form-intro{font-size:14px;color:var(--muted);margin:0 0 26px;line-height:1.55}
+    .form-disclaimer{font-size:12px;color:var(--muted);line-height:1.55;margin:22px 0}
+    #donationForm[hidden],#sponsorForm[hidden]{display:none!important}
+    .sponsor-layout{width:100%;display:grid;grid-template-rows:38px minmax(0,auto) 38px;gap:5px}
+    .sponsor-middle{display:grid;grid-template-columns:43px minmax(0,1fr) 43px;gap:5px;min-width:0}
+    .sponsor-strip{display:grid;gap:4px;min-width:0}
+    .sponsor-strip.horizontal{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .sponsor-strip.vertical{grid-template-rows:repeat(4,minmax(0,1fr))}
+    .sponsor-band{min-width:0;min-height:0;border:1px solid #849b89;background:#e6e9e3;color:#19352a;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;font:600 11px/1.1 inherit;padding:1px 3px;transition:background .15s, color .15s}
+    .sponsor-band:hover,.sponsor-band:focus-visible{background:#a9e3bc;color:#0c2819;outline:2px solid #a9e3bc;outline-offset:1px}
+    .sponsor-band.booked{background:#7fae8a;color:#102617}
+    .band-number{font-size:10px;font-weight:800;opacity:.85}
+    .band-brand{font-size:11px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+    .sponsor-strip.vertical .sponsor-band{flex-direction:column;gap:4px;padding:2px}
+    .sponsor-strip.vertical .band-brand{font-size:17px}
+    .sponsor-strip.vertical .sponsor-band.booked .band-brand{writing-mode:vertical-rl;font-size:10px;max-height:92%;overflow:hidden}
+    .sponsor-key{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:12px;color:#b9cbbf;margin-top:16px}
+    .sponsor-key-dot{display:inline-block;width:11px;height:11px;background:#e6e9e3;vertical-align:-1px;margin-right:8px}
+    @media(max-width:850px){
+      .side-card{grid-template-columns:1fr;gap:26px}
+      .selection{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}
+      .side-section:last-child{grid-column:1}
+    }
+    @media(max-width:700px){
+      .page{padding:0 14px 40px}
+      .hero{padding:36px 0 24px}
+      .hero h1{font-size:clamp(35px,10vw,50px)}
+      .court-card{padding-top:27px}
+      .court-shell{padding:14px 8px}
+      .sponsor-layout{grid-template-rows:28px auto 28px;gap:3px}
+      .sponsor-middle{grid-template-columns:25px minmax(0,1fr) 25px;gap:3px}
+      .sponsor-strip{gap:2px}
+      .sponsor-band{padding:0;gap:1px}
+      .band-number{font-size:8px}
+      .band-brand{font-size:10px}
+      .sponsor-strip.vertical .band-brand{font-size:12px}
+      .sponsor-strip.vertical .sponsor-band.booked .band-brand{font-size:8px}
+      .zone-badge,.zone-value{font-size:8px!important;left:2px!important}
+      .zone-value{bottom:2px!important}
+      .zones{inset:3px;gap:2px}
+      .court-bottom .hero-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .metric strong{font-size:17px!important}
+      .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .card-head h2{font-size:27px}
+      .sponsor-key{font-size:11px}
+    }
+
   </style>
 </head>
 <body>
@@ -722,7 +800,7 @@
       <div class="hero-grid">
         <div>
           <h1>Dein Stück Spielfeld.</h1>
-          <p>Wähle eine freie Parzelle und unterstütze den geplanten Soccercourt des TSV Krautheim. Ab 100 € kannst du dabei sein.</p>
+          <p>40 Parzellen für private Unterstützer. 20 Werbebanden für Unternehmen. Gemeinsam entsteht der Soccercourt des TSV Krautheim.</p>
         </div>
       </div>
     </section>
@@ -731,18 +809,22 @@
       <section class="card court-card">
         <div class="card-head">
           <div>
-            <h2>Wähle dein Feld.</h2>
-            <p>Freie Fläche antippen oder anklicken. Schon vergebene Flächen sind dunkler.</p>
+            <h2>Ein Feld. Viele Möglichkeiten.</h2>
+            <p>Wähle eine Parzelle im Spielfeld oder eine Werbebande entlang des Court-Rands.</p>
           </div>
         </div>
 
         <div class="court-shell">
           <div class="court-topline">
-            <span>Draufsicht · Spielfeld</span>
-            <strong>40 Spendenparzellen</strong>
+            <span>Draufsicht · Parzellen & Sponsorenbanden</span>
+            <strong>40 Parzellen · 20 Banden</strong>
           </div>
 
-          <div class="court" id="court">
+          <div class="sponsor-layout" aria-label="Soccercourt mit 20 auswählbaren Werbebanden">
+            <div class="sponsor-strip horizontal" id="sponsorTop" aria-label="Sechs Werbebanden Nord"></div>
+            <div class="sponsor-middle">
+              <div class="sponsor-strip vertical" id="sponsorLeft" aria-label="Vier Werbebanden West"></div>
+              <div class="court" id="court">
             <div class="marking midline"></div>
             <div class="center-circle"></div>
             <div class="center-dot"></div>
@@ -752,7 +834,12 @@
             <div class="goal-box right"></div>
             <div class="zones" id="zones"></div>
             <div class="tooltip" id="tooltip"></div>
+              </div>
+              <div class="sponsor-strip vertical" id="sponsorRight" aria-label="Vier Werbebanden Ost"></div>
+            </div>
+            <div class="sponsor-strip horizontal" id="sponsorBottom" aria-label="Sechs Werbebanden Süd"></div>
           </div>
+          <div class="sponsor-key"><span><span class="sponsor-key-dot"></span> Freie Werbebande: für Sponsoring-Anfrage antippen</span><span>Werbemaße, Preis und Laufzeit werden mit dem TSV vereinbart</span></div>
         </div>
         <div class="court-bottom">
           <div class="legend">
@@ -771,7 +858,7 @@
       <aside class="card side-card">
         <div class="side-section">
           <h3>Gemeinsam möglich machen.</h3>
-          <p>Jede Parzelle ist ein symbolischer Teil des zukünftigen Courts. Mit deiner Spende hilfst du, das Projekt zu finanzieren.</p>
+          <p>Privatpersonen unterstützen Parzellen ab 100 €. Unternehmen können sich für eine Bandenfläche vormerken lassen. Der Preis und die Laufzeit der Werbung werden später individuell vereinbart.</p>
         </div>
 
         <div class="side-section selection" id="selectionBox">
@@ -823,6 +910,15 @@
       <button class="drawer-close" id="drawerClose" aria-label="Schließen">&times;</button>
     </div>
     <div class="drawer-body">
+      <form id="sponsorForm" hidden>
+        <p class="form-intro">Mit einer Werbebande wird dein Unternehmen am Soccercourt sichtbar. Diese Vorschau zeigt nur den Anfrageablauf; Preise, Formate und Vertragslaufzeiten werden später vom TSV festgelegt.</p>
+        <div class="field"><label for="companyName">Unternehmen / Vereinsname</label><input id="companyName" type="text" placeholder="z. B. Musterbetrieb GmbH" autocomplete="organization" required /></div>
+        <div class="field"><label for="sponsorContact">Ansprechpartner</label><input id="sponsorContact" type="text" autocomplete="name" placeholder="Vor- und Nachname" required /></div>
+        <div class="field"><label for="sponsorEmail">E-Mail für Rückfragen</label><input id="sponsorEmail" type="email" autocomplete="email" placeholder="kontakt@unternehmen.de" required /></div>
+        <label class="check-option"><input id="sponsorPublicConsent" type="checkbox" /><span><strong>Firmenname in der Demo sichtbar machen</strong><small>Der Firmenname wird nur in diesem Browser als Beispiel auf der Bande angezeigt. Die echte Bandenwerbung benötigt später eine schriftliche Vereinbarung.</small></span></label>
+        <p class="form-disclaimer">Demo ohne Versand: Die Kontaktdaten werden nicht gespeichert oder an den TSV übermittelt. Nur der Firmenname kann auf Wunsch lokal in dieser Vorschau vorgemerkt werden.</p>
+        <div class="drawer-actions"><button type="submit" class="btn primary">Sponsoring-Anfrage testen</button><button type="button" class="btn secondary" id="sponsorCancel">Abbrechen</button></div>
+      </form>
       <div class="success" id="successMessage">Danke! Die Parzelle wurde in dieser Vorschau erfolgreich vergeben.</div>
 
       <form id="donationForm">
@@ -898,10 +994,68 @@
     };
 
     let state = loadState();
+    if (!state.sponsors || typeof state.sponsors !== "object") state.sponsors = {};
     let selectedId = null;
     let selectedAmount = null;
 
     const zonesEl = document.getElementById("zones");
+    const sponsorForm = document.getElementById("sponsorForm");
+    const companyNameInput = document.getElementById("companyName");
+    const sponsorContactInput = document.getElementById("sponsorContact");
+    const sponsorEmailInput = document.getElementById("sponsorEmail");
+    const sponsorPublicConsent = document.getElementById("sponsorPublicConsent");
+    const sponsorStrips = [
+      {element:"sponsorTop",side:"N",count:6},
+      {element:"sponsorRight",side:"O",count:4},
+      {element:"sponsorBottom",side:"S",count:6},
+      {element:"sponsorLeft",side:"W",count:4}
+    ];
+    let selectedBandId = null;
+    function renderSponsorBands(){
+      for(const strip of sponsorStrips){
+        const el=document.getElementById(strip.element);
+        el.replaceChildren();
+        for(let i=1;i<=strip.count;i++){
+          const id=strip.side+i, sponsor=state.sponsors[id];
+          const btn=document.createElement("button");
+          btn.type="button";
+          btn.className="sponsor-band"+(sponsor?" booked":"");
+          btn.title=sponsor?"Bande "+id+": "+sponsor:"Bande "+id+": Sponsoring anfragen";
+          btn.setAttribute("aria-label",btn.title);
+          btn.innerHTML='<span class="band-number">'+id+'</span><span class="band-brand"></span>';
+          btn.querySelector(".band-brand").textContent=sponsor||"+";
+          btn.addEventListener("click",()=>openSponsorDrawer(id));
+          el.appendChild(btn);
+        }
+      }
+    }
+    function openSponsorDrawer(id){
+      selectedBandId=id;
+      sponsorForm.reset();
+      donationForm.hidden=true;
+      successMessage.classList.remove("show");
+      sponsorForm.hidden=false;
+      drawerTitle.textContent="Werbebande "+id;
+      drawerSubtitle.textContent=state.sponsors[id]?"Demo-Belegung bearbeiten":"Sichtbar werden am Soccercourt";
+      drawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+      drawer.setAttribute("aria-hidden","false");
+      companyNameInput.focus();
+    }
+    sponsorForm.addEventListener("submit",e=>{
+      e.preventDefault();
+      if(!sponsorForm.reportValidity())return;
+      // Kein Kontaktdatenversand: lediglich optionaler öffentlicher Firmenname im lokalen Browser.
+      if(sponsorPublicConsent.checked){
+        state.sponsors[selectedBandId]=companyNameInput.value.trim();
+        saveState();
+        renderSponsorBands();
+      }
+      sponsorForm.reset();
+      sponsorForm.hidden=true;
+      closeDrawer();
+      window.alert("Demo-Anfrage abgeschlossen. Es wurde keine Nachricht versendet und keine Bande verbindlich gebucht.");
+    });
     const tooltip = document.getElementById("tooltip");
     const heroMetrics = document.getElementById("heroMetrics");
     const progressFill = document.getElementById("progressFill");
@@ -1113,6 +1267,8 @@
     function openDrawer(id){
       selectedId = id;
       selectedAmount = null;
+      sponsorForm.hidden=true;
+      donationForm.hidden=false;
       drawerTitle.textContent = `Parzelle ${id} unterstützen`;
       drawerSubtitle.textContent = `Du reservierst in dieser Vorschau die Fläche ${id}.`;
       successMessage.classList.remove("show");
@@ -1191,7 +1347,8 @@
 
     function resetState(){
       localStorage.removeItem(STORAGE_KEY);
-      state = { sold: { ...initialSold } };
+      state = { sold: { ...initialSold }, sponsors:{} };
+      renderSponsorBands();
       selectedId = null;
       renderTopStats();
       renderZones();
@@ -1201,6 +1358,7 @@
 
     drawerClose.addEventListener("click", closeDrawer);
     drawerCancel.addEventListener("click", closeDrawer);
+    document.getElementById("sponsorCancel").addEventListener("click",closeDrawer);
     drawerBackdrop.addEventListener("click", closeDrawer);
     resetDemo.addEventListener("click", resetState);
     window.addEventListener("keydown", (e) => {
@@ -1209,6 +1367,7 @@
 
     renderTopStats();
     renderZones();
+    renderSponsorBands();
     renderSelection();
   </script>
 </body>
