@@ -544,6 +544,18 @@
       box-shadow:0 0 0 4px rgba(145,242,180,0.10);
     }
     .field .help{margin-top:8px;font-size:12px;color:var(--muted)}
+    .choice-section{padding:16px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.018)}
+    .choice-heading{font-size:15px;font-weight:750}
+    .check-option{display:flex!important;align-items:flex-start;gap:12px;margin:12px 0 0!important;cursor:pointer;font-weight:400!important}
+    .check-option input[type="checkbox"]{appearance:auto;accent-color:var(--accent-2);width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;padding:0;box-shadow:none}
+    .check-option span{flex:1}
+    .check-option strong{font-size:14px;display:block}
+    .check-option small{font-size:12px;display:block;color:var(--muted);line-height:1.45;margin-top:3px}
+    .choice-section [hidden]{display:none!important}
+    #receiptFields{margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
+    .field input[type="email"]{width:100%;border:1px solid var(--line-strong);border-radius:16px;padding:15px 14px;font-size:16px;background:rgba(255,255,255,.025);color:var(--text);outline:none}
+    .field input[type="email"]:focus{border-color:rgba(145,242,180,.45);box-shadow:0 0 0 4px rgba(145,242,180,.1)}
+
     .amount-grid{
       display:grid;
       grid-template-columns:repeat(2,minmax(0,1fr));
@@ -815,8 +827,27 @@
 
       <form id="donationForm">
         <div class="field">
-          <label for="donorName">Name / Anzeige</label>
-          <input id="donorName" type="text" placeholder="z. B. Familie Müller" required />
+          <label for="donorName">Dein Name</label>
+          <input id="donorName" type="text" placeholder="z. B. Max Mustermann" autocomplete="name" required />
+          <div class="help">Nur mit ausdrücklicher Einwilligung wird dein Name öffentlich angezeigt.</div>
+        </div>
+
+        <div class="field choice-section">
+          <div class="choice-heading">Dein Name auf der Spendertafel</div>
+          <p class="help">Alle Spender können auf der offiziellen, dauerhaft am Soccercourt aufgestellten Spendertafel gewürdigt werden. Du bestimmst, ob dein Name sichtbar sein soll.</p>
+          <label class="check-option"><input type="checkbox" id="anonymousDonation" checked /><span><strong>Ich möchte anonym bleiben</strong><small>Auf der Website und auf der Spendertafel steht statt meines Namens „Anonym“.</small></span></label>
+          <label class="check-option" id="publicNameOption" hidden><input type="checkbox" id="boardConsent" /><span><strong>Meinen Namen öffentlich nennen</strong><small>Ich bin einverstanden, dass mein eingegebener Name auf der Website und dauerhaft auf der physischen Spendertafel am Soccercourt erscheint.</small></span></label>
+        </div>
+
+        <div class="field choice-section">
+          <label class="check-option"><input type="checkbox" id="receiptWanted" /><span><strong>Spendenbescheinigung gewünscht</strong><small>Optional – für die spätere Ausstellung werden die folgenden Angaben benötigt.</small></span></label>
+          <div id="receiptFields" hidden>
+            <div class="field" style="margin-top:16px"><label for="receiptEmail">E-Mail für Rückfragen / Zustellung</label><input type="email" id="receiptEmail" autocomplete="email" placeholder="name@beispiel.de" /></div>
+            <div class="field"><label for="receiptStreet">Straße und Hausnummer</label><input type="text" id="receiptStreet" autocomplete="street-address" placeholder="Musterstraße 1" /></div>
+            <div class="field"><label for="receiptZip">Postleitzahl</label><input type="text" id="receiptZip" inputmode="numeric" autocomplete="postal-code" placeholder="74238" /></div>
+            <div class="field" style="margin-bottom:0"><label for="receiptCity">Ort</label><input type="text" id="receiptCity" autocomplete="address-level2" placeholder="Krautheim" /></div>
+            <p class="help">In dieser Vorschau wird noch keine Bescheinigung erstellt oder verschickt. Die tatsächliche Ausstellung erfolgt später durch den Verein nach Prüfung der Voraussetzungen.</p>
+          </div>
         </div>
 
         <div class="field">
@@ -893,6 +924,25 @@
     const donorNameInput = document.getElementById("donorName");
     const customAmountInput = document.getElementById("customAmount");
     const amountError = document.getElementById("amountError");
+    const anonymousCheckbox = document.getElementById("anonymousDonation");
+    const boardConsentCheckbox = document.getElementById("boardConsent");
+    const publicNameOption = document.getElementById("publicNameOption");
+    const receiptCheckbox = document.getElementById("receiptWanted");
+    const receiptFields = document.getElementById("receiptFields");
+    const receiptEmail = document.getElementById("receiptEmail");
+    const receiptStreet = document.getElementById("receiptStreet");
+    const receiptZip = document.getElementById("receiptZip");
+    const receiptCity = document.getElementById("receiptCity");
+    function updatePrivacyFields(){
+      publicNameOption.hidden = anonymousCheckbox.checked;
+      if(anonymousCheckbox.checked) boardConsentCheckbox.checked=false;
+    }
+    function updateReceiptFields(){
+      receiptFields.hidden=!receiptCheckbox.checked;
+      for(const input of [receiptEmail,receiptStreet,receiptZip,receiptCity])input.required=receiptCheckbox.checked;
+    }
+    anonymousCheckbox.addEventListener("change",updatePrivacyFields);
+    receiptCheckbox.addEventListener("change",updateReceiptFields);
     const amountButtons = Array.from(document.querySelectorAll(".amount-btn"));
     const resetDemo = document.getElementById("resetDemo");
 
@@ -1067,6 +1117,8 @@
       drawerSubtitle.textContent = `Du reservierst in dieser Vorschau die Fläche ${id}.`;
       successMessage.classList.remove("show");
       donationForm.reset();
+      updatePrivacyFields();
+      updateReceiptFields();
       amountButtons.forEach(btn => btn.classList.remove("active"));
       amountError.classList.remove("show");
       drawer.classList.add("open");
@@ -1118,11 +1170,20 @@
         return;
       }
 
-      state.sold[selectedId] = { donor, amount };
+      const publicName = !anonymousCheckbox.checked && boardConsentCheckbox.checked;
+      const displayName = publicName ? donor : "Anonym";
+      const receipt = receiptCheckbox.checked;
+      // Die reine Demo speichert keine E-Mail-/Adressdaten im lokalen Browser.
+      // Im Produktivsystem müssen solche Daten geschützt und zweckgebunden verarbeitet werden.
+      state.sold[selectedId] = { donor: displayName, amount, publicName, receiptRequested: receipt };
+      successMessage.textContent = publicName
+        ? "Danke! Dein Name erscheint in der digitalen Demo. Die dauerhafte Spendertafel muss später vom Verein freigegeben werden."
+        : "Danke! Deine Parzelle wird anonym angezeigt – auch auf der späteren Spendertafel.";
       saveState();
       renderTopStats();
       renderZones();
       renderSelection(selectedId);
+      if(receipt)successMessage.textContent += " Die Angaben für die Spendenbescheinigung wurden in der Demo nicht übertragen, eine Bescheinigung wird noch nicht ausgestellt.";
       successMessage.classList.add("show");
 
       setTimeout(() => closeDrawer(), 700);
