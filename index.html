@@ -1245,7 +1245,7 @@
             hideTooltip();
             openDrawer(id);
           }else{
-            showTooltip({currentTarget: btn, clientX:e.clientX, clientY:e.clientY}, id);
+            showTooltip({currentTarget: zonesEl.querySelector(`[data-id="${id}"]`), clientX:e.clientX, clientY:e.clientY}, id);
           }
         });
 
