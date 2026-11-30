@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dein Stück Spielfeld. | TSV Krautheim – Vorschau</title>
+  <style>
+    :root{
+      --bg:#0b1210;
+      --bg-soft:#101916;
+      --panel:#111b17;
+      --panel-2:#16221d;
+      --panel-3:#1c2a24;
+      --line:rgba(255,255,255,0.08);
+      --line-strong:rgba(255,255,255,0.14);
+      --text:#f4f7f5;
+      --muted:#a6b5ae;
+      --muted-2:#8a9a92;
+      --accent:#91f2b4;
+      --accent-2:#4cd07f;
+      --accent-soft:rgba(145,242,180,0.14);
+      --sold:#394741;
+      --sold-text:#dce8e2;
+      --gold:#f3d47a;
+      --danger:#ff7a7a;
+      --radius-xl:28px;
+      --radius-lg:20px;
+      --radius-md:16px;
+      --shadow:0 30px 80px rgba(0,0,0,0.35);
+      --shadow-soft:0 18px 40px rgba(0,0,0,0.24);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(76,208,127,0.09), transparent 50%),
+      radial-gradient(1000px 500px at 100% 0%, rgba(145,242,180,0.08), transparent 40%),
+      linear-gradient(180deg,#0a110f 0%, #0d1512 100%);
+      color:var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body{line-height:1.5}
+    a{color:inherit}
+    .page{
+      max-width:1380px;
+      margin:0 auto;
+      padding:20px;
+      display:grid;
+      gap:20px;
+    }
+    .hero{
+      position:relative;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:32px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)),
+        linear-gradient(180deg, rgba(18,33,28,0.96), rgba(12,20,17,0.98));
+      box-shadow:var(--shadow);
+      padding:28px;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:auto -8% -35% auto;
+      width:460px;height:460px;border-radius:50%;
+      background:radial-gradient(circle, rgba(145,242,180,0.20), rgba(145,242,180,0) 65%);
+      filter:blur(10px);
+      pointer-events:none;
+    }
+    .hero-grid{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:1.3fr .9fr;
+      gap:22px;
+      align-items:end;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,0.03);
+      color:var(--muted);
+      font-size:13px;
+      letter-spacing:.01em;
+      margin-bottom:18px;
+    }
+    .eyebrow .dot{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 0 6px rgba(145,242,180,0.12);
+    }
+    h1{
+      margin:0;
+      font-size:clamp(34px, 6vw, 64px);
+      line-height:.98;
+      letter-spacing:-.04em;
+      max-width:10.5ch;
+    }
+    .hero p{
+      margin:16px 0 0;
+      max-width:60ch;
+      color:var(--muted);
+      font-size:clamp(15px, 2vw, 18px);
+    }
+    .hero-metrics{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px;
+      margin-top:22px;
+    }
+    .metric{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,0.025);
+      border-radius:18px;
+      padding:14px 14px 12px;
+      min-width:0;
+    }
+    .metric strong{
+      display:block;
+      font-size:clamp(24px, 4vw, 34px);
+      line-height:1;
+      letter-spacing:-.03em;
+      margin-bottom:6px;
+    }
+    .metric span{font-size:13px;color:var(--muted)}
+    .hero-panel{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.018));
+      border-radius:24px;
+      padding:18px;
+    }
+    .hero-panel h2{
+      margin:0 0 8px;
+      font-size:16px;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .hero-panel .goal{
+      display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+    }
+    .goal strong{
+      display:block;
+      font-size:clamp(30px,5vw,44px);
+      line-height:1;
+      letter-spacing:-.04em;
+    }
+    .goal small{
+      display:block;color:var(--muted);margin-top:8px;font-size:13px;
+    }
+    .progress-wrap{
+      margin-top:18px;
+      display:grid;
+      gap:8px;
+    }
+    .progress-bar{
+      height:12px;border-radius:999px;
+      background:rgba(255,255,255,0.06);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .progress-fill{
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background:linear-gradient(90deg, #56cd82 0%, #9cf3ba 100%);
+      box-shadow:0 0 30px rgba(76,208,127,0.35);
+      transition:width .28s ease;
+    }
+    .progress-caption{
+      display:flex;justify-content:space-between;gap:12px;
+      color:var(--muted);font-size:13px;
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns:minmax(0,1.35fr) minmax(320px,.75fr);
+      gap:20px;
+      align-items:start;
+    }
+    .card{
+      border:1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.012)),
+        linear-gradient(180deg, rgba(18,28,24,0.96), rgba(13,20,17,0.98));
+      border-radius:28px;
+      box-shadow:var(--shadow-soft);
+    }
+
+    .court-card{padding:18px}
+    .card-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      margin-bottom:16px;
+    }
+    .card-head h2{
+      margin:0;
+      font-size:clamp(24px, 4vw, 34px);
+      line-height:1;
+      letter-spacing:-.03em;
+    }
+    .card-head p{
+      margin:8px 0 0;
+      color:var(--muted);
+      max-width:55ch;
+      font-size:14px;
+    }
+    .legend{
+      display:flex;flex-wrap:wrap;gap:8px;
+    }
+    .legend span{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+      background:rgba(255,255,255,0.02);
+      white-space:nowrap;
+    }
+    .chip-dot{width:10px;height:10px;border-radius:50%}
+    .chip-dot.free{background:var(--accent-2)}
+    .chip-dot.sold{background:#5e6e66}
+    .chip-dot.hover{background:var(--gold)}
+
+    .court-shell{
+      border-radius:24px;
+      padding:18px;
+      background:
+        radial-gradient(circle at 50% -15%, rgba(255,255,255,0.07), rgba(255,255,255,0) 40%),
+        linear-gradient(180deg, #14231c 0%, #0e1814 100%);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .court-topline{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      margin-bottom:12px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .court-topline strong{color:var(--text)}
+    .court{
+      position:relative;
+      aspect-ratio: 16/10;
+      border-radius:24px;
+      overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+        repeating-linear-gradient(
+          90deg,
+          #2b7f52 0%,
+          #2b7f52 12.5%,
+          #318a58 12.5%,
+          #318a58 25%
+        );
+      border:3px solid rgba(255,255,255,0.94);
+      box-shadow:
+        inset 0 0 0 2px rgba(0,0,0,0.08),
+        inset 0 24px 28px rgba(255,255,255,0.04),
+        0 30px 60px rgba(0,0,0,0.18);
+    }
+    .court::before{
+      content:"";
+      position:absolute;inset:0;
+      background:linear-gradient(180deg, rgba(255,255,255,0.05), transparent 32%, transparent 68%, rgba(0,0,0,0.08));
+      pointer-events:none;
+    }
+    .marking{
+      position:absolute;background:rgba(255,255,255,0.95)
+    }
+    .midline{left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%)}
+    .center-circle{
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      width:18%;aspect-ratio:1;border:2px solid rgba(255,255,255,0.95);border-radius:50%;
+    }
+    .center-dot{
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      width:8px;height:8px;border-radius:50%;background:white;
+    }
+    .penalty{position:absolute;top:22%;bottom:22%;width:12%;border:2px solid rgba(255,255,255,0.95)}
+    .penalty.left{left:0;border-left:none}
+    .penalty.right{right:0;border-right:none}
+    .goal-box{position:absolute;top:35%;bottom:35%;width:4%;border:2px solid rgba(255,255,255,0.95)}
+    .goal-box.left{left:0;border-left:none}
+    .goal-box.right{right:0;border-right:none}
+
+    .zones{
+      position:absolute;inset:10px;
+      display:grid;
+      grid-template-columns:1.1fr 1fr 1fr 1fr 1fr 1.1fr;
+      grid-template-rows:1fr 1fr 1fr 1fr;
+      gap:6px;
+    }
+    .zone{
+      position:relative;
+      border:none;
+      border-radius:16px;
+      cursor:pointer;
+      overflow:hidden;
+      transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease, border-color .18s ease, background .18s ease;
+      backdrop-filter: blur(4px);
+      min-width:0;
+      text-align:left;
+      padding:0;
+    }
+    .zone.free{
+      background:rgba(255,255,255,0.13);
+      border:1px solid rgba(255,255,255,0.18);
+      color:white;
+    }
+    .zone.free:hover,.zone.free:focus-visible{
+      transform:translateY(-2px);
+      box-shadow:0 10px 18px rgba(0,0,0,0.18);
+      background:rgba(255,255,255,0.21);
+      outline:none;
+    }
+    .zone.sold{
+      background:rgba(34,47,41,0.82);
+      border:1px solid rgba(255,255,255,0.07);
+      color:var(--sold-text);
+    }
+    .zone.selected{
+      box-shadow:0 0 0 2px rgba(243,212,122,0.8), 0 10px 24px rgba(0,0,0,0.22);
+      border-color:rgba(243,212,122,0.8);
+    }
+    .zone-badge{
+      position:absolute;left:10px;top:8px;
+      font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+      opacity:.95;
+    }
+    .zone-value{
+      position:absolute;left:10px;bottom:8px;
+      font-size:12px;font-weight:700;opacity:.95;
+    }
+    .tooltip{
+      position:absolute;
+      pointer-events:none;
+      transform:translate(-50%, -110%);
+      background:rgba(8,11,10,0.92);
+      border:1px solid var(--line);
+      color:white;
+      padding:10px 12px;
+      border-radius:14px;
+      font-size:12px;
+      line-height:1.35;
+      min-width:160px;
+      box-shadow:var(--shadow-soft);
+      opacity:0;
+      transition:opacity .15s ease;
+      z-index:10;
+    }
+    .tooltip.show{opacity:1}
+    .tooltip strong{display:block;font-size:13px;margin-bottom:4px}
+    .tooltip span{display:block;color:var(--muted)}
+
+    .side-card{
+      padding:18px;
+      position:sticky;
+      top:20px;
+    }
+    .side-section + .side-section{margin-top:16px}
+    .side-section h3{
+      margin:0 0 8px;
+      font-size:20px;
+      line-height:1.1;
+      letter-spacing:-.02em;
+    }
+    .side-section p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .selection{
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:16px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+    }
+    .selection .status{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      margin-bottom:14px;
+    }
+    .selection .status .mini{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--gold);
+    }
+    .selection h4{
+      margin:0 0 6px;
+      font-size:24px;
+      line-height:1;
+      letter-spacing:-.03em;
+    }
+    .meta-list{
+      margin:14px 0 0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:10px;
+    }
+    .meta{
+      display:flex;justify-content:space-between;gap:12px;
+      padding-bottom:10px;
+      border-bottom:1px solid rgba(255,255,255,0.06);
+      font-size:14px;
+    }
+    .meta:last-child{padding-bottom:0;border-bottom:none}
+    .meta span{color:var(--muted)}
+    .meta strong{text-align:right}
+    .btn{
+      appearance:none;
+      border:none;
+      border-radius:16px;
+      padding:14px 16px;
+      cursor:pointer;
+      font-size:15px;
+      font-weight:700;
+      transition:transform .15s ease, opacity .15s ease, background .15s ease, border-color .15s ease;
+      width:100%;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{
+      background:linear-gradient(180deg, #5ed28a, #44bc72);
+      color:#0d1a13;
+      box-shadow:0 12px 24px rgba(76,208,127,0.20);
+    }
+    .btn.secondary{
+      background:transparent;
+      border:1px solid var(--line);
+      color:var(--text);
+    }
+
+    .quick{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+      margin-top:12px;
+    }
+    .quick-card{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px;
+      background:rgba(255,255,255,0.02);
+    }
+    .quick-card strong{display:block;font-size:20px;line-height:1}
+    .quick-card span{display:block;margin-top:6px;color:var(--muted);font-size:12px}
+    .note{
+      color:var(--muted);
+      font-size:12px;
+      margin-top:12px;
+    }
+
+    /* drawer */
+    .drawer-backdrop{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+      display:none;
+      z-index:50;
+    }
+    .drawer-backdrop.open{display:block}
+    .drawer{
+      position:fixed;
+      right:0; top:0; bottom:0;
+      width:min(520px, 100vw);
+      background:
+        linear-gradient(180deg, rgba(22,34,29,0.98), rgba(12,18,15,0.995));
+      color:var(--text);
+      border-left:1px solid var(--line);
+      box-shadow:-20px 0 60px rgba(0,0,0,0.35);
+      transform:translateX(100%);
+      transition:transform .28s ease;
+      z-index:60;
+      display:flex;
+      flex-direction:column;
+    }
+    .drawer.open{transform:translateX(0)}
+    .drawer-head{
+      padding:22px 20px 16px;
+      border-bottom:1px solid var(--line);
+      display:flex;justify-content:space-between;gap:16px;align-items:flex-start;
+    }
+    .drawer-head h3{
+      margin:0;
+      font-size:30px;
+      line-height:1;
+      letter-spacing:-.03em;
+    }
+    .drawer-head p{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .drawer-close{
+      appearance:none;
+      width:40px;height:40px;border-radius:12px;
+      border:1px solid var(--line);
+      background:transparent;color:var(--text);
+      cursor:pointer;font-size:24px;line-height:1;
+    }
+    .drawer-body{
+      padding:18px 20px 22px;
+      overflow:auto;
+    }
+    .success{
+      display:none;
+      padding:12px 14px;
+      border-radius:16px;
+      background:rgba(76,208,127,0.12);
+      border:1px solid rgba(76,208,127,0.26);
+      color:#bdf8d3;
+      font-size:14px;
+      margin-bottom:14px;
+    }
+    .success.show{display:block}
+    .field{margin-bottom:16px}
+    .field label{
+      display:block;
+      margin-bottom:8px;
+      font-size:14px;
+      font-weight:700;
+      color:#eef4f1;
+    }
+    .field input{
+      width:100%;
+      border:1px solid var(--line-strong);
+      border-radius:16px;
+      padding:15px 14px;
+      font-size:16px;
+      background:rgba(255,255,255,0.025);
+      color:var(--text);
+      outline:none;
+    }
+    .field input:focus{
+      border-color:rgba(145,242,180,0.45);
+      box-shadow:0 0 0 4px rgba(145,242,180,0.10);
+    }
+    .field .help{margin-top:8px;font-size:12px;color:var(--muted)}
+    .amount-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+    }
+    .amount-btn{
+      appearance:none;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,0.025);
+      border-radius:16px;
+      padding:14px;
+      cursor:pointer;
+      color:var(--text);
+      text-align:left;
+      transition:.15s ease;
+    }
+    .amount-btn strong{display:block;font-size:18px;line-height:1}
+    .amount-btn small{display:block;margin-top:6px;color:var(--muted);font-size:12px}
+    .amount-btn.active{
+      background:rgba(145,242,180,0.12);
+      border-color:rgba(145,242,180,0.45);
+      box-shadow:0 0 0 3px rgba(145,242,180,0.08);
+    }
+    .drawer-actions{
+      display:grid;
+      gap:10px;
+      margin-top:8px;
+    }
+    .error{
+      display:none;
+      margin-top:8px;
+      color:var(--danger);
+      font-size:13px;
+      font-weight:600;
+    }
+    .error.show{display:block}
+
+
+    @media (max-width: 1100px){
+      .hero-grid,
+      .layout{grid-template-columns:1fr}
+      .side-card{position:static}
+      h1{max-width:none}
+    }
+    @media (max-width: 720px){
+      .page{padding:14px}
+      .hero,.card{border-radius:24px}
+      .hero{padding:20px}
+      .court-card,.side-card{padding:14px}
+      .hero-metrics{grid-template-columns:1fr 1fr}
+      .hero-metrics .metric:last-child{grid-column:1 / -1}
+      .card-head{display:block}
+      .legend{margin-top:10px}
+      .court-shell{padding:12px}
+      .zones{inset:8px; gap:4px}
+      .zone{border-radius:12px}
+      .zone-badge,.zone-value{font-size:10px}
+      .quick{grid-template-columns:1fr 1fr}
+      .amount-grid{grid-template-columns:1fr}
+      .drawer{width:100vw}
+    }
+
+    /* V3: Court-first, klares Spielfeld, größere Anzahl Flächen. */
+    .page{max-width:1420px;gap:14px;padding-top:14px}
+    .hero{
+      padding:20px 24px 19px;
+      border-radius:22px;
+      background:#111c17;
+      box-shadow:none;
+    }
+    .hero::before{display:none}
+    .hero-grid{display:block}
+    .hero h1{max-width:none;font-size:clamp(29px,3.9vw,45px);line-height:1.07;letter-spacing:-.037em}
+    .hero p{margin-top:8px;max-width:85ch;font-size:15px;line-height:1.45}
+    .layout{grid-template-columns:minmax(0,1.62fr) minmax(306px,.72fr);gap:14px}
+    .court-card{padding:18px}
+    .card-head{margin-bottom:12px;align-items:center}
+    .card-head h2{font-size:clamp(22px,2.3vw,28px)}
+    .card-head p{margin-top:5px}
+    .court-shell{padding:12px;border-radius:18px;background:#0e1813}
+    .court-topline{margin-bottom:10px;font-size:12px}
+    .court{
+      border-radius:12px;
+      background:repeating-linear-gradient(90deg,#328654 0 12.5%,#3c955f 12.5% 25%);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),0 16px 40px rgba(0,0,0,.18);
+    }
+    .court::before{background:none}
+    .center-circle{z-index:1;pointer-events:none;border-width:2.5px}
+    .midline,.marking,.penalty,.goal-box,.center-dot{z-index:1;pointer-events:none}
+    .marking,.penalty,.goal-box{border-color:rgba(255,255,255,.9)}
+    .zones{
+      z-index:2;
+      inset:8px;
+      grid-template-columns:repeat(8,minmax(0,1fr));
+      grid-template-rows:repeat(5,minmax(0,1fr));
+      gap:4px;
+    }
+    .zone{
+      border-radius:7px;
+      backdrop-filter:none;
+      -webkit-backdrop-filter:none;
+    }
+    .zone.free{
+      background:rgba(5,40,20,.11);
+      border:1px solid rgba(255,255,255,.28);
+    }
+    .zone.free:hover,.zone.free:focus-visible{
+      background:rgba(145,242,180,.24);
+      border:1px solid #b7ffcc;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+    }
+    .zone.sold{
+      background:rgba(14,27,21,.40);
+      border:1px solid rgba(255,255,255,.18);
+      color:white;
+    }
+    .zone.selected{background:rgba(243,212,122,.24);border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(243,212,122,.7)}
+    .zone-badge{left:6px;top:4px;font-size:10px;font-weight:700;text-shadow:0 1px 4px #123520}
+    .zone-value{left:6px;bottom:4px;font-size:10px;font-weight:600;text-shadow:0 1px 4px #123520}
+    .tooltip{z-index:10}
+    .court-bottom{padding:15px 2px 2px}
+    .court-bottom .legend{margin-bottom:13px}
+    .court-bottom .progress-wrap{margin-top:0}
+    .court-bottom .progress-bar{height:8px}
+    .court-bottom .hero-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;gap:9px}
+    .court-bottom .metric{padding:11px 12px 10px;border-radius:11px}
+    .court-bottom .metric strong{font-size:clamp(18px,2vw,25px)}
+    .court-bottom .metric span{font-size:12px}
+    .side-card{padding:19px;top:14px}
+    .card,.selection{border-radius:20px}
+    @media (max-width:1100px){.layout{grid-template-columns:1fr}}
+    @media (max-width:720px){
+      .page{padding:10px;gap:10px}
+      .hero{padding:16px 16px 15px;border-radius:16px}
+      .hero h1{font-size:clamp(27px,8vw,36px)}
+      .hero p{font-size:14px;margin-top:7px}
+      .court-card{padding:12px}
+      .card-head{margin-bottom:10px}
+      .card-head h2{font-size:23px}
+      .card-head p{font-size:12px;margin-top:4px}
+      .court-shell{padding:6px;border-radius:12px}
+      .court-topline{padding:3px 5px 0;gap:6px;font-size:11px}
+      .court-topline strong{font-size:11px}
+      .court{border-width:2px;border-radius:7px;aspect-ratio:1.55}
+      .zones{inset:4px;gap:2px}
+      .zone{border-radius:4px}
+      .zone-badge{left:3px;top:2px;font-size:9px}
+      .zone-value{display:none}
+      .court-bottom .legend{gap:5px}
+      .court-bottom .legend span{padding:5px 8px;font-size:11px}
+      .court-bottom .hero-metrics{gap:5px}
+      .court-bottom .metric{padding:10px 7px}
+      .court-bottom .metric strong{font-size:17px}
+      .court-bottom .metric span{font-size:10px;line-height:1.2;display:block}
+      .side-card{padding:15px}
+    }
+
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>Dein Stück Spielfeld.</h1>
+          <p>Wähle eine freie Parzelle und unterstütze den geplanten Soccercourt des TSV Krautheim. Ab 100 € kannst du dabei sein.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="card court-card">
+        <div class="card-head">
+          <div>
+            <h2>Wähle dein Feld.</h2>
+            <p>Freie Fläche antippen oder anklicken. Schon vergebene Flächen sind dunkler.</p>
+          </div>
+        </div>
+
+        <div class="court-shell">
+          <div class="court-topline">
+            <span>Draufsicht · Spielfeld</span>
+            <strong>40 Spendenparzellen</strong>
+          </div>
+
+          <div class="court" id="court">
+            <div class="marking midline"></div>
+            <div class="center-circle"></div>
+            <div class="center-dot"></div>
+            <div class="penalty left"></div>
+            <div class="penalty right"></div>
+            <div class="goal-box left"></div>
+            <div class="goal-box right"></div>
+            <div class="zones" id="zones"></div>
+            <div class="tooltip" id="tooltip"></div>
+          </div>
+        </div>
+        <div class="court-bottom">
+          <div class="legend">
+            <span><span class="chip-dot free"></span> frei</span>
+            <span><span class="chip-dot sold"></span> vergeben</span>
+            <span><span class="chip-dot hover"></span> ausgewählt</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="progress-caption"><span id="progressText">0 % vergeben</span><span>Mindestens 100 € pro Fläche</span></div>
+          </div>
+          <div class="hero-metrics" id="heroMetrics"></div>
+        </div>
+      </section>
+
+      <aside class="card side-card">
+        <div class="side-section">
+          <h3>Gemeinsam möglich machen.</h3>
+          <p>Jede Parzelle ist ein symbolischer Teil des zukünftigen Courts. Mit deiner Spende hilfst du, das Projekt zu finanzieren.</p>
+        </div>
+
+        <div class="side-section selection" id="selectionBox">
+          <div class="status"><span class="mini"></span> noch keine Parzelle ausgewählt</div>
+          <h4>Wähle eine freie Fläche</h4>
+          <p style="margin:0;color:var(--muted)">Klicke links auf einen freien Bereich, um den Spendendialog zu öffnen.</p>
+          <ul class="meta-list">
+            <li class="meta"><span>Status</span><strong>Keine Auswahl</strong></li>
+            <li class="meta"><span>Mindestspende</span><strong>100 €</strong></li>
+            <li class="meta"><span>Vorschläge</span><strong>100 / 500 / 1000 €</strong></li>
+          </ul>
+          <div style="margin-top:16px">
+            <button class="btn secondary" id="resetDemo">Vorschau zurücksetzen</button>
+          </div>
+        </div>
+
+        <div class="side-section">
+          <div class="quick">
+            <div class="quick-card">
+              <strong id="quickFree">0</strong>
+              <span>freie Parzellen</span>
+            </div>
+            <div class="quick-card">
+              <strong id="quickSold">0</strong>
+              <span>vergeben</span>
+            </div>
+            <div class="quick-card">
+              <strong id="quickRaised">0 €</strong>
+              <span>Spendenstand</span>
+            </div>
+            <div class="quick-card">
+              <strong id="quickAvg">0 €</strong>
+              <span>Ø pro Feld</span>
+            </div>
+          </div>
+          <div class="note">Hinweis: Diese Version ist nur eine hochwertige Testansicht – ohne echte Zahlungsabwicklung. Demo-Einträge werden lokal im Browser gespeichert.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3 id="drawerTitle">Parzelle unterstützen</h3>
+        <p id="drawerSubtitle">Wähle einen Betrag und trage deinen Namen ein.</p>
+      </div>
+      <button class="drawer-close" id="drawerClose" aria-label="Schließen">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="success" id="successMessage">Danke! Die Parzelle wurde in dieser Vorschau erfolgreich vergeben.</div>
+
+      <form id="donationForm">
+        <div class="field">
+          <label for="donorName">Name / Anzeige</label>
+          <input id="donorName" type="text" placeholder="z. B. Familie Müller" required />
+        </div>
+
+        <div class="field">
+          <label>Spendenbetrag auswählen</label>
+          <div class="amount-grid">
+            <button type="button" class="amount-btn" data-amount="100"><strong>100 €</strong><small>Einstiegsspende</small></button>
+            <button type="button" class="amount-btn" data-amount="500"><strong>500 €</strong><small>Starke Unterstützung</small></button>
+            <button type="button" class="amount-btn" data-amount="1000"><strong>1000 €</strong><small>Großer Beitrag</small></button>
+            <button type="button" class="amount-btn" data-amount="custom"><strong>Eigener Betrag</strong><small>ab 100 € frei wählbar</small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="customAmount">Eigener Betrag in €</label>
+          <input id="customAmount" type="number" min="100" step="10" placeholder="z. B. 250" />
+          <div class="help">Wenn du 100 €, 500 € oder 1000 € auswählst, musst du hier nichts weiter eintragen.</div>
+          <div class="error" id="amountError">Bitte gib mindestens 100 € ein.</div>
+        </div>
+
+        <div class="drawer-actions">
+          <button type="submit" class="btn primary">Parzelle in Vorschau reservieren</button>
+          <button type="button" class="btn secondary" id="drawerCancel">Abbrechen</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <script>
+    const STORAGE_KEY = "soccercourt-premium-preview-v3-40";
+    const TOTAL_ZONES = 40;
+    const zoneIds = [
+      "A1","A2","A3","A4","A5","A6","A7","A8",
+      "B1","B2","B3","B4","B5","B6","B7","B8",
+      "C1","C2","C3","C4","C5","C6","C7","C8",
+      "D1","D2","D3","D4","D5","D6","D7","D8",
+      "E1","E2","E3","E4","E5","E6","E7","E8"
+    ];
+
+    const initialSold = {
+      "A2": { donor: "Familie Müller", amount: 500 },
+      "A6": { donor: "Lena & Tom", amount: 100 },
+      "B3": { donor: "Autohaus Seitz", amount: 1000 },
+      "B5": { donor: "Sabine Weber", amount: 250 },
+      "C2": { donor: "Anja Fischer", amount: 300 },
+      "C6": { donor: "Jonas Schmidt", amount: 100 },
+      "D1": { donor: "Bäckerei Krautheim", amount: 500 },
+      "D4": { donor: "Klaus H.", amount: 100 }
+    };
+
+    let state = loadState();
+    let selectedId = null;
+    let selectedAmount = null;
+
+    const zonesEl = document.getElementById("zones");
+    const tooltip = document.getElementById("tooltip");
+    const heroMetrics = document.getElementById("heroMetrics");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const selectionBox = document.getElementById("selectionBox");
+
+    const quickFree = document.getElementById("quickFree");
+    const quickSold = document.getElementById("quickSold");
+    const quickRaised = document.getElementById("quickRaised");
+    const quickAvg = document.getElementById("quickAvg");
+
+    const drawer = document.getElementById("drawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const drawerClose = document.getElementById("drawerClose");
+    const drawerCancel = document.getElementById("drawerCancel");
+    const drawerTitle = document.getElementById("drawerTitle");
+    const drawerSubtitle = document.getElementById("drawerSubtitle");
+    const successMessage = document.getElementById("successMessage");
+    const donationForm = document.getElementById("donationForm");
+    const donorNameInput = document.getElementById("donorName");
+    const customAmountInput = document.getElementById("customAmount");
+    const amountError = document.getElementById("amountError");
+    const amountButtons = Array.from(document.querySelectorAll(".amount-btn"));
+    const resetDemo = document.getElementById("resetDemo");
+
+    function loadState(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(raw){ return JSON.parse(raw); }
+      }catch(e){}
+      return { sold: { ...initialSold } };
+    }
+
+    function saveState(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function euro(value){
+      return new Intl.NumberFormat("de-DE",{style:"currency", currency:"EUR", maximumFractionDigits:0}).format(value);
+    }
+
+    function stats(){
+      const soldEntries = Object.entries(state.sold);
+      const soldCount = soldEntries.length;
+      const freeCount = TOTAL_ZONES - soldCount;
+      const raised = soldEntries.reduce((sum,[,item]) => sum + Number(item.amount || 0), 0);
+      const avg = soldCount ? Math.round(raised / soldCount) : 0;
+      const progress = Math.round((soldCount / TOTAL_ZONES) * 100);
+      return { soldCount, freeCount, raised, avg, progress };
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function renderTopStats(){
+      const s = stats();
+      heroMetrics.innerHTML = `
+        <div class="metric"><strong>${s.soldCount}</strong><span>vergebene Flächen</span></div>
+        <div class="metric"><strong>${euro(s.raised)}</strong><span>aktueller Spendenstand</span></div>
+        <div class="metric"><strong>${s.freeCount}</strong><span>noch verfügbar</span></div>
+      `;
+      quickFree.textContent = s.freeCount;
+      quickSold.textContent = s.soldCount;
+      quickRaised.textContent = euro(s.raised);
+      quickAvg.textContent = euro(s.avg || 0);
+      progressFill.style.width = s.progress + "%";
+      progressText.textContent = `${s.progress}% der Flächen bereits vergeben`;
+    }
+
+    function renderSelection(id = null){
+      if(!id){
+        selectionBox.innerHTML = `
+          <div class="status"><span class="mini"></span> noch keine Parzelle ausgewählt</div>
+          <h4>Wähle eine freie Fläche</h4>
+          <p style="margin:0;color:var(--muted)">Klicke links auf einen freien Bereich, um den Spendendialog zu öffnen.</p>
+          <ul class="meta-list">
+            <li class="meta"><span>Status</span><strong>Keine Auswahl</strong></li>
+            <li class="meta"><span>Mindestspende</span><strong>100 €</strong></li>
+            <li class="meta"><span>Vorschläge</span><strong>100 / 500 / 1000 €</strong></li>
+          </ul>
+          <div style="margin-top:16px">
+            <button class="btn secondary" id="resetDemoInline">Vorschau zurücksetzen</button>
+          </div>
+        `;
+      } else {
+        const sold = state.sold[id];
+        if(sold){
+          selectionBox.innerHTML = `
+            <div class="status"><span class="mini" style="background:#6a7c73"></span> bereits vergeben</div>
+            <h4>Parzelle ${id}</h4>
+            <p style="margin:0;color:var(--muted)">Diese Fläche ist in der Vorschau bereits reserviert.</p>
+            <ul class="meta-list">
+              <li class="meta"><span>Name</span><strong>${escapeHtml(sold.donor)}</strong></li>
+              <li class="meta"><span>Spendenbetrag</span><strong>${euro(sold.amount)}</strong></li>
+              <li class="meta"><span>Status</span><strong>Vergeben</strong></li>
+            </ul>
+            <div style="margin-top:16px">
+              <button class="btn secondary" id="resetDemoInline">Vorschau zurücksetzen</button>
+            </div>
+          `;
+        } else {
+          selectionBox.innerHTML = `
+            <div class="status"><span class="mini"></span> frei und auswählbar</div>
+            <h4>Parzelle ${id}</h4>
+            <p style="margin:0;color:var(--muted)">Diese Fläche kann jetzt mit einer Spende belegt werden.</p>
+            <ul class="meta-list">
+              <li class="meta"><span>Mindestspende</span><strong>100 €</strong></li>
+              <li class="meta"><span>Status</span><strong>Frei</strong></li>
+              <li class="meta"><span>Aktion</span><strong>Jetzt unterstützen</strong></li>
+            </ul>
+            <div style="margin-top:16px;display:grid;gap:10px">
+              <button class="btn primary" id="openFromPanel">Parzelle ${id} spenden</button>
+              <button class="btn secondary" id="resetDemoInline">Vorschau zurücksetzen</button>
+            </div>
+          `;
+        }
+      }
+      const inlineReset = document.getElementById("resetDemoInline");
+      if(inlineReset){
+        inlineReset.addEventListener("click", resetState);
+      }
+      const openFromPanel = document.getElementById("openFromPanel");
+      if(openFromPanel){
+        openFromPanel.addEventListener("click", () => openDrawer(id));
+      }
+    }
+
+    function renderZones(){
+      zonesEl.innerHTML = "";
+      zoneIds.forEach(id => {
+        const sold = state.sold[id];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "zone " + (sold ? "sold" : "free");
+        if(selectedId === id) btn.classList.add("selected");
+        btn.dataset.id = id;
+        btn.setAttribute("aria-label", sold
+          ? `${id}, bereits vergeben von ${sold.donor}, ${euro(sold.amount)}`
+          : `${id}, frei, jetzt spendbar`);
+
+        btn.innerHTML = `
+          <span class="zone-badge">${id}</span>
+          <span class="zone-value">${sold ? euro(sold.amount).replace(",00","") : "ab 100 €"}</span>
+        `;
+
+        btn.addEventListener("mouseenter", e => showTooltip(e, id));
+        btn.addEventListener("mousemove", e => moveTooltip(e));
+        btn.addEventListener("mouseleave", hideTooltip);
+        btn.addEventListener("focus", e => showTooltip(e, id));
+        btn.addEventListener("blur", hideTooltip);
+
+        btn.addEventListener("click", () => {
+          selectedId = id;
+          renderZones();
+          renderSelection(id);
+          if(!sold) openDrawer(id);
+        });
+
+        zonesEl.appendChild(btn);
+      });
+    }
+
+    function showTooltip(e, id){
+      const sold = state.sold[id];
+      tooltip.innerHTML = sold
+        ? `<strong>Parzelle ${id}</strong><span>Bereits vergeben</span><span>${escapeHtml(sold.donor)} · ${euro(sold.amount)}</span>`
+        : `<strong>Parzelle ${id}</strong><span>Frei verfügbar</span><span>Jetzt mit mind. 100 € unterstützen</span>`;
+      tooltip.classList.add("show");
+      moveTooltip(e);
+    }
+
+    function moveTooltip(e){
+      const rect = document.getElementById("court").getBoundingClientRect();
+      const x = (e.clientX || rect.left + rect.width/2) - rect.left;
+      const y = (e.clientY || rect.top + rect.height/2) - rect.top;
+      tooltip.style.left = x + "px";
+      tooltip.style.top = y + "px";
+    }
+
+    function hideTooltip(){
+      tooltip.classList.remove("show");
+    }
+
+    function openDrawer(id){
+      selectedId = id;
+      selectedAmount = null;
+      drawerTitle.textContent = `Parzelle ${id} unterstützen`;
+      drawerSubtitle.textContent = `Du reservierst in dieser Vorschau die Fläche ${id}.`;
+      successMessage.classList.remove("show");
+      donationForm.reset();
+      amountButtons.forEach(btn => btn.classList.remove("active"));
+      amountError.classList.remove("show");
+      drawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+      drawer.setAttribute("aria-hidden","false");
+      donorNameInput.focus();
+    }
+
+    function closeDrawer(){
+      drawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+      drawer.setAttribute("aria-hidden","true");
+    }
+
+    amountButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        amountButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const raw = btn.dataset.amount;
+        selectedAmount = raw === "custom" ? "custom" : Number(raw);
+        if(raw !== "custom") customAmountInput.value = "";
+        if(raw === "custom") customAmountInput.focus();
+      });
+    });
+
+    donationForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      amountError.classList.remove("show");
+
+      const donor = donorNameInput.value.trim();
+      let amount = null;
+
+      if(!donor){
+        donorNameInput.focus();
+        return;
+      }
+
+      if(selectedAmount === "custom"){
+        amount = Number(customAmountInput.value);
+      } else if(typeof selectedAmount === "number"){
+        amount = selectedAmount;
+      } else if(customAmountInput.value){
+        amount = Number(customAmountInput.value);
+      }
+
+      if(!amount || amount < 100){
+        amountError.classList.add("show");
+        customAmountInput.focus();
+        return;
+      }
+
+      state.sold[selectedId] = { donor, amount };
+      saveState();
+      renderTopStats();
+      renderZones();
+      renderSelection(selectedId);
+      successMessage.classList.add("show");
+
+      setTimeout(() => closeDrawer(), 700);
+    });
+
+    function resetState(){
+      localStorage.removeItem(STORAGE_KEY);
+      state = { sold: { ...initialSold } };
+      selectedId = null;
+      renderTopStats();
+      renderZones();
+      renderSelection();
+      closeDrawer();
+    }
+
+    drawerClose.addEventListener("click", closeDrawer);
+    drawerCancel.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+    resetDemo.addEventListener("click", resetState);
+    window.addEventListener("keydown", (e) => {
+      if(e.key === "Escape") closeDrawer();
+    });
+
+    renderTopStats();
+    renderZones();
+    renderSelection();
+  </script>
+</body>
+</html>
