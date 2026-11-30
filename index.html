@@ -675,7 +675,7 @@
     .zone.selected{background:rgba(243,212,122,.24);border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(243,212,122,.7)}
     .zone-badge{left:6px;top:4px;font-size:10px;font-weight:700;text-shadow:0 1px 4px #123520}
     .zone-value{left:6px;bottom:4px;font-size:10px;font-weight:600;text-shadow:0 1px 4px #123520}
-    .tooltip{z-index:10}
+    .tooltip{z-index:1000;position:fixed;left:0;top:0;transform:none;width:max-content;max-width:min(260px,calc(100vw - 24px));white-space:normal;overflow-wrap:anywhere;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.32);pointer-events:none}
     .court-bottom{padding:15px 2px 2px}
     .court-bottom .legend{margin-bottom:13px}
     .court-bottom .progress-wrap{margin-top:0}
@@ -724,7 +724,7 @@
     .hero h1{font-size:clamp(38px,5vw,68px);letter-spacing:-.06em;line-height:1}
     .hero p{margin-top:16px;max-width:660px}
     .layout{display:block}
-    .card,.selection,.court-shell,.quick-card,.metric,.hero-panel,.zone,.drawer,.drawer-close,.btn,.amount-btn,.choice-section,.field input,.field input[type="email"],.progress-bar,.legend span,.status,.tooltip{border-radius:0!important;box-shadow:none!important}
+    .card,.selection,.court-shell,.quick-card,.metric,.hero-panel,.drawer,.drawer-close,.btn,.amount-btn,.choice-section,.field input,.field input[type="email"],.progress-bar,.legend span,.status{border-radius:0!important;box-shadow:none!important}
     .card{border:0;background:transparent;box-shadow:none}
     .court-card{padding:32px 0 0}
     .card-head{margin-bottom:20px}
@@ -792,6 +792,9 @@
       .sponsor-key{font-size:11px}
     }
 
+    /* Nur INNERHALB des Spielfelds bleiben die Parzellen leicht abgerundet. */
+    .court .zone{border-radius:7px!important}
+    @media(max-width:700px){.court .zone{border-radius:5px!important}}
   </style>
 </head>
 <body>
@@ -1057,6 +1060,8 @@
       window.alert("Demo-Anfrage abgeschlossen. Es wurde keine Nachricht versendet und keine Bande verbindlich gebucht.");
     });
     const tooltip = document.getElementById("tooltip");
+    // Tooltip außerhalb des begrenzten Spielfeldes platzieren, damit nichts abgeschnitten wird.
+    document.body.appendChild(tooltip);
     const heroMetrics = document.getElementById("heroMetrics");
     const progressFill = document.getElementById("progressFill");
     const progressText = document.getElementById("progressText");
@@ -1232,11 +1237,16 @@
         btn.addEventListener("focus", e => showTooltip(e, id));
         btn.addEventListener("blur", hideTooltip);
 
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", (e) => {
           selectedId = id;
           renderZones();
           renderSelection(id);
-          if(!sold) openDrawer(id);
+          if(!sold){
+            hideTooltip();
+            openDrawer(id);
+          }else{
+            showTooltip({currentTarget: btn, clientX:e.clientX, clientY:e.clientY}, id);
+          }
         });
 
         zonesEl.appendChild(btn);
@@ -1253,16 +1263,29 @@
     }
 
     function moveTooltip(e){
-      const rect = document.getElementById("court").getBoundingClientRect();
-      const x = (e.clientX || rect.left + rect.width/2) - rect.left;
-      const y = (e.clientY || rect.top + rect.height/2) - rect.top;
-      tooltip.style.left = x + "px";
-      tooltip.style.top = y + "px";
+      if(!tooltip.classList.contains("show"))return;
+      const target = e.currentTarget && e.currentTarget.getBoundingClientRect
+        ? e.currentTarget : document.activeElement;
+      const r = target && target.getBoundingClientRect ? target.getBoundingClientRect() : null;
+      const x = r ? r.left + r.width / 2 : (Number.isFinite(e.clientX) ? e.clientX : window.innerWidth/2);
+      const y = r ? r.top : (Number.isFinite(e.clientY) ? e.clientY : window.innerHeight/2);
+      const w = tooltip.offsetWidth;
+      const h = tooltip.offsetHeight;
+      const pad = 12, gap = 12;
+      const left = Math.max(pad,Math.min(window.innerWidth - w - pad,x - w/2));
+      const above = y - h - gap;
+      const below = (r ? r.bottom : y) + gap;
+      const top = above >= pad ? above : Math.max(pad,Math.min(window.innerHeight - h - pad,below));
+      tooltip.style.left = left + "px";
+      tooltip.style.top = top + "px";
     }
 
     function hideTooltip(){
       tooltip.classList.remove("show");
     }
+
+    window.addEventListener("scroll",hideTooltip,{passive:true});
+    window.addEventListener("resize",hideTooltip,{passive:true});
 
     function openDrawer(id){
       selectedId = id;
