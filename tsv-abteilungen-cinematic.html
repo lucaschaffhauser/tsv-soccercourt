@@ -155,46 +155,43 @@ html,body{background:var(--paper);color:var(--ink)}
 @media(max-width:380px){.panel-label h2{font-size:clamp(29px,8.5vw,48px)}.slide:not(.active) .panel-label h2{font-size:20px}.stage-arrows .round-arrow{width:38px;height:38px}.intro h1{font-size:39px}}
 @media(prefers-reduced-motion:reduce){.graphic-hatch,.graphic-planes,.slide::after,.panel img,.detail>div{transition:none!important}}
 
-/* Individuelle Art Direction: jede Abteilung bekommt eine eigene grafische Handschrift.
-   Gemeinsamer Nenner sind nur Körnung, Typografie, Farbe und Bewegung. */
+/* Konsistente grafische Sprache: ausschließlich gerade, diagonale Linien.
+   Abteilungen unterscheiden sich durch Position, Dichte, Fläche und Bewegungsrichtung. */
 .slide .graphic-hatch,.slide .graphic-planes,.slide::after{transition-duration:1.15s}
-/* 01 Fußball – schräge Linien nur rechts unten, eine zurückhaltende Lichtkante */
 .design-0 .graphic-hatch{inset:auto -12% -18% 52%;height:62%;background:repeating-linear-gradient(135deg,rgba(170,215,145,.6) 0 1px,transparent 1px 11px)}
 .design-0 .graphic-planes{right:-6%;top:-12%;width:21%;height:49%;opacity:.13;background:linear-gradient(135deg,transparent 35%,rgba(172,216,124,.48) 35% 41%,transparent 41%)}
 .design-0::after{right:7%;top:-5%;width:13%;height:12%}
-/* 02 Karnevalistischer Tanzsport – feine Linien am linken Rand, kaum feste Flächen */
-.design-1 .graphic-hatch{inset:1% auto auto -11%;width:37%;height:74%;transform:translate3d(-9%,0,0);background:repeating-linear-gradient(45deg,rgba(233,194,163,.45) 0 1px,transparent 1px 12px);mask-image:linear-gradient(90deg,#000,transparent 96%)}
+/* Tanzsport: schmale Streifen links oben */
+.design-1 .graphic-hatch{inset:1% auto auto -11%;width:37%;height:74%;transform:translate3d(-9%,0,0);background:repeating-linear-gradient(135deg,rgba(180,214,164,.47) 0 1px,transparent 1px 13px);mask-image:linear-gradient(90deg,#000,transparent 96%)}
 .design-1.active .graphic-hatch{transform:translate3d(5%,0,0)}
-.design-1 .graphic-planes{right:auto;left:-9%;top:12%;width:23%;height:72%;background:linear-gradient(45deg,transparent 43%,rgba(240,190,154,.4) 43% 46%,transparent 46% 62%,rgba(244,215,196,.23) 62% 65%,transparent 65%)}
+.design-1 .graphic-planes{right:auto;left:-9%;top:12%;width:23%;height:72%;background:linear-gradient(135deg,transparent 43%,rgba(177,214,157,.4) 43% 46%,transparent 46% 62%,rgba(198,224,184,.23) 62% 65%,transparent 65%)}
 .design-1::after{display:none}
-/* 03 Damengymnastik – fast keine Grafik: das Foto erhält Raum */
+/* Damengymnastik: ein einzelner feiner Akzent */
 .design-2 .graphic-hatch{opacity:0!important}
-.design-2 .graphic-planes{right:-10%;top:13%;width:32%;height:36%;background:radial-gradient(ellipse at center,transparent 57%,rgba(198,216,184,.65) 58% 59%,transparent 60%);opacity:.2}
+.design-2 .graphic-planes{right:-4%;top:14%;width:25%;height:50%;background:linear-gradient(135deg,transparent 47%,rgba(185,220,170,.55) 47% 49%,transparent 49%);opacity:.2}
 .design-2.active .graphic-planes{opacity:.68}
 .design-2::after{display:none}
-/* 04 Darts – Zielscheiben-Kreise rechts oben, kleinere diagonale Akzente */
-.design-3 .graphic-hatch{inset:5% -5% auto auto;width:22%;height:36%;background:repeating-linear-gradient(135deg,rgba(187,221,204,.42) 0 1px,transparent 1px 14px);mask-image:linear-gradient(180deg,#000,transparent)}
-.design-3 .graphic-planes{top:7%;right:6%;width:45%;height:55%;background:repeating-radial-gradient(circle at 54% 46%,transparent 0 19px,rgba(194,229,199,.22) 20px 21px,transparent 22px 43px)}
+/* Darts: diagonal geschichtete Parallellinien oben rechts */
+.design-3 .graphic-hatch{inset:5% -5% auto auto;width:28%;height:44%;background:repeating-linear-gradient(135deg,rgba(187,221,204,.42) 0 1px,transparent 1px 14px);mask-image:linear-gradient(180deg,#000,transparent)}
+.design-3 .graphic-planes{top:7%;right:6%;width:42%;height:51%;background:linear-gradient(135deg,transparent 32%,rgba(194,229,199,.22) 32% 35%,transparent 35% 47%,rgba(194,229,199,.28) 47% 48%,transparent 48%)}
 .design-3::after{display:none}
-/* 05 Zumba – energischer diagonaler Schwung, aber nur ein Motiv */
+/* Zumba: dichtere Linien rechts unten */
 .design-4 .graphic-hatch{inset:auto -15% -22% 30%;height:65%;background:repeating-linear-gradient(135deg,rgba(195,234,159,.6) 0 1px,transparent 1px 8px)}
 .design-4 .graphic-planes{right:-4%;top:-7%;width:33%;height:51%;background:linear-gradient(135deg,transparent 17%,rgba(162,213,122,.78) 17% 26%,transparent 26% 40%,rgba(205,241,172,.36) 40% 43%,transparent 43%)}
 .design-4::after{right:13%;width:15%}
-/* 06 Volleyball – horizontale Netz-Anmutung statt Diagonalstreifen */
-.design-5 .graphic-hatch{inset:10% -12% auto auto;width:50%;height:49%;background:repeating-linear-gradient(0deg,rgba(190,213,194,.35) 0 1px,transparent 1px 18px);mask-image:linear-gradient(270deg,#000,transparent)}
-.design-5 .graphic-planes{right:0;top:3%;height:60%;width:38%;background:linear-gradient(90deg,transparent 43%,rgba(217,231,211,.25) 43% 44%,transparent 44% 65%,rgba(217,231,211,.25) 65% 66%,transparent 66%)}
+/* Volleyball: lockeres diagonales Linienraster rechts, keine Netzillustration */
+.design-5 .graphic-hatch{inset:8% -10% auto auto;width:45%;height:50%;background:repeating-linear-gradient(135deg,rgba(190,213,194,.37) 0 1px,transparent 1px 19px);mask-image:linear-gradient(270deg,#000,transparent)}
+.design-5 .graphic-planes{right:-3%;top:6%;height:60%;width:27%;background:linear-gradient(135deg,transparent 41%,rgba(217,231,211,.25) 41% 44%,transparent 44% 64%,rgba(217,231,211,.18) 64% 66%,transparent 66%)}
 .design-5::after{display:none}
-/* 07 Orientalischer Bauchtanz – einzelne weiche Kurven anstelle kantiger Blöcke */
-.design-6 .graphic-hatch{opacity:0!important}
-.design-6 .graphic-planes{top:1%;right:-7%;width:67%;height:76%;background:radial-gradient(ellipse at 76% 34%,transparent 42%,rgba(213,190,205,.36) 42.3% 42.9%,transparent 43.5%),radial-gradient(ellipse at 80% 30%,transparent 57%,rgba(219,192,209,.25) 57.3% 57.9%,transparent 58.5%)}
+/* Bauchtanz: nur wenige diagonale Linien von links unten */
+.design-6 .graphic-hatch{inset:auto auto -9% -8%;width:35%;height:48%;background:repeating-linear-gradient(135deg,rgba(190,211,175,.42) 0 1px,transparent 1px 17px);mask-image:linear-gradient(90deg,#000,transparent)}
+.design-6 .graphic-planes{top:auto;bottom:-12%;right:auto;left:-7%;width:37%;height:45%;background:linear-gradient(135deg,transparent 31%,rgba(185,219,169,.29) 31% 35%,transparent 35%)}
 .design-6::after{display:none}
-/* 08 Kinderturnen – feine Punktstruktur nur in einer Ecke */
-.design-7 .graphic-hatch{inset:5% 0 auto auto;width:41%;height:53%;background:radial-gradient(circle,rgba(197,218,156,.67) 1px,transparent 2px);background-size:16px 16px;mask-image:linear-gradient(270deg,#000,transparent)}
+/* Kinderturnen: dezente gerade Schraffur in einer Ecke */
+.design-7 .graphic-hatch{inset:4% 0 auto auto;width:34%;height:43%;background:repeating-linear-gradient(135deg,rgba(197,218,156,.46) 0 1px,transparent 1px 14px);mask-image:linear-gradient(270deg,#000,transparent)}
 .design-7 .graphic-planes{opacity:0!important}
 .design-7::after{display:none}
-@media(max-width:799px){
- .design-1 .graphic-hatch,.design-3 .graphic-hatch,.design-5 .graphic-hatch,.design-7 .graphic-hatch{max-width:38%}
-}
+@media(max-width:799px){.design-1 .graphic-hatch,.design-3 .graphic-hatch,.design-5 .graphic-hatch,.design-7 .graphic-hatch{max-width:38%}}
 </style>
 </head>
 <body>
