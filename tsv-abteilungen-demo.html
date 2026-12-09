@@ -14,6 +14,25 @@
 @media (max-width:799px){:root{--card-w:min(72vw,330px)}.topbar{height:63px}.intro{padding-top:48px}.intro h1{margin-top:19px;font-size:clamp(42px,11vw,72px)}.intro p{font-size:14px;max-width:340px}.stage{margin-top:22px}.viewport{height:440px}.slide{height:420px}.panel-label{left:18px;right:18px;bottom:22px}.panel-label h2{font-size:clamp(24px,6.2vw,34px)}.slide:not(.active) .panel-label h2{font-size:22px}.panel-label p{font-size:11px}.controls{padding-top:6px}.round-arrow{width:46px;height:46px}.right-tip{max-width:150px;line-height:1.4}.progress{width:62px;margin-left:2px}.detail{margin-top:26px;margin-bottom:48px;display:block}.detail h3{font-size:27px}.detail p{font-size:13px}.view-link{margin-top:22px}.footer{align-items:flex-start;line-height:1.5}.kbd{display:none}}
 @media (max-width:390px){:root{--card-w:72vw}.viewport{height:395px}.slide{height:375px}.panel-label h2{font-size:23px}.slide:not(.active) .panel-label h2{font-size:19px}.right-tip{max-width:115px;font-size:11px}.intro h1{font-size:43px}.intro{padding-top:35px}}
 @media(prefers-reduced-motion:reduce){.slide,.panel img,.progress>div{transition:none!important}}
+
+/* Edition 02: ruhiger Editorial-Stil, deutliche 45°-Grafik und bewegter Bildrahmen */
+.panel{overflow:hidden}
+.panel img{filter:grayscale(65%) contrast(1.2) saturate(.72);opacity:.84;transform:scale(1.02)}
+.slide.active img{opacity:.94;transform:scale(1.045) translate3d(0,0,0)}
+.panel::before{background:linear-gradient(0deg,rgba(6,15,12,.87) 0%,rgba(9,24,16,.22) 53%,rgba(0,0,0,.1) 100%),linear-gradient(128deg,rgba(17,58,33,.25),transparent 60%);z-index:2}
+.panel::after{opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.85'/%3E%3C/svg%3E");background-size:190px 190px;mix-blend-mode:screen;z-index:4}
+.graphic-hatch{position:absolute;inset:auto -12% -24% 43%;height:75%;transform:skewX(-11deg) translate3d(0,18px,0);background:repeating-linear-gradient(135deg,rgba(188,227,170,.28) 0 1px,transparent 1px 9px);mask-image:linear-gradient(0deg,#000 20%,transparent 94%);opacity:.8;z-index:3;pointer-events:none;transition:transform 1.15s var(--ease),opacity .8s ease}
+.slide.active .graphic-hatch{transform:skewX(-11deg) translate3d(7%,-8%,0);opacity:1}
+.graphic-slash{position:absolute;z-index:4;right:9%;top:-4%;width:13%;height:26%;background:#a8d581;transform:skewX(-40deg) translate3d(0,26px,0) scaleY(.65);opacity:0;pointer-events:none;transition:transform 1.05s var(--ease),opacity .65s ease}
+.slide.active .graphic-slash{transform:skewX(-40deg) translate3d(0,0,0) scaleY(1);opacity:.9}
+.panel-label{z-index:5}
+.slide.active .panel-label h2{transform:translateY(0);transition:transform .9s var(--ease)}
+.slide:not(.active) .panel-label h2{transform:translateY(5px)}
+.detail>div{transition:opacity .32s ease,transform .52s var(--ease);will-change:opacity,transform}
+.detail>div.text-leave{opacity:0;transform:translateY(-13px)}
+.detail>div.text-enter{opacity:1;transform:translateY(0)}
+@media(max-width:799px){.graphic-slash{right:13%;top:-3%;width:17%;height:22%}.detail>div.text-leave{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.graphic-hatch,.graphic-slash,.detail>div{transition:none!important}}
 </style>
 </head>
 <body>
@@ -35,13 +54,20 @@ const departments=[
  {name:'Kinderturnen',short:'Bewegung für die Kleinen',emoji:'✷',color:'#758763',photo:'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1000&q=85&fit=crop'}
 ];
 const track=document.getElementById('track'),viewport=document.getElementById('viewport'),count=departments.length;
-for(let r=0;r<3;r++)departments.forEach((d,i)=>{const a=document.createElement('article');a.className='slide';a.dataset.real=i;a.style.setProperty('--panel',d.color);a.innerHTML=`<div class="panel"><img src="${d.photo}" alt="" draggable="false" loading="lazy" onerror="this.style.display='none'"><div class="sport-visual" aria-hidden="true">${d.emoji}</div><span class="art-index">TSV / ${String(i+1).padStart(2,'0')}</span><div class="panel-label"><span class="sub">Abteilung ${String(i+1).padStart(2,'0')}</span><h2 lang="de">${d.name}</h2><p>${d.short}</p></div></div>`;track.append(a)});
+for(let r=0;r<3;r++)departments.forEach((d,i)=>{const a=document.createElement('article');a.className='slide';a.dataset.real=i;a.style.setProperty('--panel',d.color);a.innerHTML=`<div class="panel"><img src="${d.photo}" alt="" draggable="false" loading="lazy" onerror="this.style.display='none'"><div class="sport-visual" aria-hidden="true">${d.emoji}</div><div class="graphic-hatch" aria-hidden="true"></div><span class="art-index">TSV / ${String(i+1).padStart(2,'0')}</span><div class="panel-label"><span class="sub">Abteilung ${String(i+1).padStart(2,'0')}</span><h2 lang="de">${d.name}</h2><p>${d.short}</p></div></div><div class="graphic-slash" aria-hidden="true"></div>`;track.append(a)});
 const slides=[...track.children];let idx=count,x=0,target=0,lastTime=0,frame=null,drag=null,step=0,centerPos=0,wasDragged=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function measure(){const a=slides[0].getBoundingClientRect();const gap=parseFloat(getComputedStyle(track).gap)||0;step=a.width+gap;centerPos=a.width/2;x= -idx*step-centerPos;target=x;render(x);updateLabel()}
+function measure(){const a=slides[0].getBoundingClientRect();const gap=parseFloat(getComputedStyle(track).gap)||0;step=a.width+gap;centerPos=a.width/2;x= -idx*step-centerPos;target=x;render(x);updateLabel(true)}
 function render(pos){track.style.transform=`translate3d(${pos}px,0,0)`;let center=(-pos-centerPos)/step;for(let i=0;i<slides.length;i++){let dist=Math.abs(i-center);let scale=1-Math.min(dist,2)*.135;slides[i].style.transform=`scale(${Math.max(.7,scale)})`;slides[i].style.opacity=String(Math.max(.30,1-dist*.39));slides[i].classList.toggle('active',i===Math.round(center));}}
-function updateLabel(){let real=((idx%count)+count)%count;let d=departments[real];document.getElementById('current').textContent=String(real+1).padStart(2,'0');document.getElementById('progress').style.transform=`scaleX(${(real+1)/count})`;document.getElementById('meta').textContent=`${String(real+1).padStart(2,'0')} / ${d.name}`;document.getElementById('detailTitle').textContent=d.name;document.getElementById('detailText').textContent=d.short}
-function animate(){if(frame!==null)return;let prev=performance.now();const tick=(now)=>{const dt=Math.min((now-prev)/16.67,2);prev=now;if(!drag){const k=reduced?1:1-Math.pow(.79,dt);x+=(target-x)*k;if(Math.abs(target-x)<.25){x=target;render(x);frame=null;let shifted=false;if(idx<count){idx+=count;shifted=true}else if(idx>=count*2){idx-=count;shifted=true}if(shifted){x=target=-idx*step-centerPos;render(x)}return}}render(x);frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick)}
+let labelVersion=0;
+function updateLabel(initial=false){let real=((idx%count)+count)%count;let d=departments[real];document.getElementById('current').textContent=String(real+1).padStart(2,'0');document.getElementById('progress').style.transform=`scaleX(${(real+1)/count})`;const meta=document.getElementById('meta'),title=document.getElementById('detailTitle'),desc=document.getElementById('detailText'),version=++labelVersion;
+const apply=()=>{meta.textContent=`${String(real+1).padStart(2,'0')} / ${d.name}`;title.textContent=d.name;desc.textContent=d.short;};
+if(initial||reduced){apply();return}
+const panel=document.querySelector('.detail > div');
+panel.classList.remove('text-enter');
+panel.classList.add('text-leave');
+setTimeout(()=>{if(version!==labelVersion)return;apply();panel.classList.remove('text-leave');panel.classList.add('text-enter');},200)}
+function animate(){if(frame!==null)return;let prev=performance.now();const tick=(now)=>{const dt=Math.min((now-prev)/16.67,2);prev=now;if(!drag){const k=reduced?1:1-Math.pow(.845,dt);x+=(target-x)*k;if(Math.abs(target-x)<.25){x=target;render(x);frame=null;let shifted=false;if(idx<count){idx+=count;shifted=true}else if(idx>=count*2){idx-=count;shifted=true}if(shifted){x=target=-idx*step-centerPos;render(x)}return}}render(x);frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick)}
 function goto(next){idx=Math.max(0,Math.min(slides.length-1,next));target=-idx*step-centerPos;updateLabel();animate()}
 function advance(delta){goto(idx+delta)}document.getElementById('prev').onclick=()=>advance(-1);document.getElementById('next').onclick=()=>advance(1);
 viewport.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}});
